@@ -4,7 +4,6 @@ from PIL import Image
 from collections import deque
 from typing import List, Dict, Tuple
 from .safety_system import SafetyZone, SafetyLevel
-from qwen_vl_utils import process_vision_info
 from transformers import AutoModelForCausalLM, AutoProcessor
 
 
@@ -23,7 +22,7 @@ class PhysicalReasoningModule:
 
         self.model_id = "nvidia/Cosmos-Reason1-7B"
         self.processor = AutoProcessor.from_pretrained(self.model_id, trust_remote_code=True)
-        self.tokenizer = AutoTokenizer.from_pretrained(self.model_id)
+        #self.tokenizer = AutoTokenizer.from_pretrained(self.model_id)
         self.model = AutoModelForCausalLM.from_pretrained(
             self.model_id,
             dtype=torch.bfloat16,
